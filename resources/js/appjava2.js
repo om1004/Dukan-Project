@@ -42,18 +42,13 @@ const makeRequest = (supplier,date,billno,item,amt5,amt12,amt18,amt28)=>{
             amt28 : amt28
         })
             .then(function (res) {
-                console.log(res);
                 const result = res.data;
                 if(result.status){
-                    console.log(result.status);
-                    if(result.data.status_flag){
-                        alert(result.data.presence);
-                    }
+                    alert(result.message);
                 }
                 else{
                     alert("Some problem is there");
                 }
-                // console.log(res.data);
             })
             .catch(function (error) {
                 console.log(error);
@@ -63,7 +58,6 @@ const makeRequest = (supplier,date,billno,item,amt5,amt12,amt18,amt28)=>{
 form.addEventListener('submit', function(e){
     e.preventDefault();
     const supplier = document.getElementById('supp-name').value;
-    // const sgstin = document.getElementById('supp-gstin').value;
     const date = document.getElementById('date').value;
     const billno = document.getElementById('billno').value;
     const item = document.getElementById('item').value;
@@ -77,3 +71,43 @@ form.addEventListener('submit', function(e){
     else
     alert("some field is not filled correctly");
 });
+
+
+var amt5 = document.getElementById('amt5');
+amt5.addEventListener('change',function(){
+    var gst = this.nextElementSibling;
+    gst.innerText = (this.value)*0.025;
+    printTotal();
+})
+
+var amt12 = document.getElementById('amt12');
+amt12.addEventListener('change',function(){
+    var gst = this.nextElementSibling;
+    
+    gst.innerText = (this.value)*0.06;
+    printTotal();
+})
+
+var amt18 = document.getElementById('amt18');
+amt18.addEventListener('change',function(){
+    var gst = this.nextElementSibling;
+    
+    gst.innerText = (this.value)*0.09;
+    printTotal();
+})
+
+var amt28 = document.getElementById('amt28');
+amt28.addEventListener('change',function(){
+    var gst = this.nextElementSibling;
+    
+    gst.innerText = (this.value)*0.14;
+    printTotal();
+    
+})
+
+function printTotal(){
+    var total = parseFloat(amt5.value) + (parseFloat(amt5.value) * 0.05) + parseFloat(amt12.value) +
+                (parseFloat(amt12.value) * 0.12) + parseFloat(amt18.value) + (parseFloat(amt18.value) * 0.18)
+                 + parseFloat(amt28.value) + (parseFloat(amt28.value) * 0.28);
+    document.getElementsByClassName('total')[0].innerText = total;
+}

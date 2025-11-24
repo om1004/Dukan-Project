@@ -1,0 +1,5 @@
+This is for version Control of Dukan app.
+
+
+----------------------- 1.0.0 -----------------------
+    +   Add Total and Custom Styling.

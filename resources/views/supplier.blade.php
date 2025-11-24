@@ -1,6 +1,6 @@
 <html>
     <head>
-        @vite(['resources/js/appjava.js'])
+        @vite(['resources/js/appjava.js','resources/css/DukanHome.css'])
     </head>
     <body>
         <a href="/addbill">Add Bills</a>

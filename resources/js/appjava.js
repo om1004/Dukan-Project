@@ -26,6 +26,7 @@ const makeRequest = (sname, sgstin)=>{
                     console.log(result.status);
                     if(result.data.status_flag){
                         alert(result.data.presence);
+                        window.reload;
                     }
                 }
                 else{

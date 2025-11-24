@@ -83,12 +83,12 @@ class Data
                 $gst18 = ($amt18*0.09);
                 $gst28 = ($amt28*0.14);
                 
-                $this->dbInsBill->insertGetId(
+                $id = $this->dbInsBill->insertGetId(
                     [
 
                         'supplier_id' => $suppId,
                         'date'  =>  $date,
-                        'billno'    =>  $billno,
+                        'billno'    =>  strtoupper($billno),
                         'items' =>  $item,
                         'amt5'  =>  $amt5,
                         'cgst5' =>  $gst5,
@@ -102,14 +102,29 @@ class Data
                         'amt28'  =>  $amt28,
                         'cgst28' =>  $gst28,
                         'sgst28' =>  $gst28,
-                        'total' =>  ($amt5 + $gst5 + )
-                    ]
+                        'total' =>  ($amt5+ $gst5+ $gst5+ $amt12+ $gst12+ $gst12+ $amt18+ $gst18+ $gst18+ $amt28+ $gst28+ $gst28),
+                        'created_at' => date("Y-m-d H:i:s"),
+                        'updated_at' => date("Y-m-d H:i:s")
+                        ]
                     );
+                    if($id){
+                        return [
+                            'status' => "success",
+                            'message' => "New Bill added"
+                        ];
+                    }
+                    else{
+                        return [
+                            'status' => "fail",
+                            'message' => "Something went wrong"
+                        ];
+                    }
             }
             else{
-
-            }
-            echo json_encode($bill);
-            die(); 
+                return [
+                            'status' => "fail",
+                            'message' => "Already Exist Bill"
+                        ];
+            } 
         }
 }

@@ -1,6 +1,6 @@
 <html>
     <head>
-        @vite(['resources/js/appjava2.js'])
+        @vite(['resources/js/appjava2.js','resources/css/DukanHome.css'])
     </head>
     <body>
        <a href="/addsupplier">Add a Supplier</a>
@@ -18,17 +18,24 @@
             <input type="text" name="item" id="item" />
 
             <label name="amt5">Amount 5%</label>
-            <input type="number" name="amt5" id="amt5" min="0" value="0" class="gstinfields"/>
+            <input type="number" class="amt" name="amt5" id="amt5" min="0" value="0" class="gstinfields"/>
+            <p class="gst gst5">0</p>
 
             <label name="amt12">Amount 12%</label>
-            <input type="number" name="amt12" id="amt12" min=0 value="0" class="gstinfields"/>
+            <input type="number" class="amt" name="amt12" id="amt12" min=0 value="0" class="gstinfields"/>
+            <p class="gst gst12">0</p>
 
             <label name="amt18">Amount 18%</label>
-            <input type="number" name="amt18" id="amt18" min=0 value="0" class="gstinfields"/>
+            <input type="number" class="amt" name="amt18" id="amt18" min=0 value="0" class="gstinfields"/>
+            <p class="gst gst18">0</p>
 
             <label name="amt28">Amount 28%</label>
-            <input type="number" name="amt28" id="amt28" min=0 value="0" class="gstinfields"/>
-            
+            <input type="number" class="amt" name="amt28" id="amt28" min=0 value="0" class="gstinfields"/>
+            <p class="gst gst28">0</p>
+
+            <h3>Total</h3>
+            <h2 class="total">0</h2>
+
             <input type="submit" />
         </form>
     </body>    
